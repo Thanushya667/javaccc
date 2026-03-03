@@ -1,0 +1,78 @@
+import java.awt.*;
+import java.awt.event.*;
+
+public class CalculatorAWT extends Frame implements ActionListener {
+
+    TextField t1, t2, t3;
+    Button add, sub, mul, div;
+
+    CalculatorAWT() {
+        setTitle("Simple Calculator");
+
+        // Labels
+        Label l1 = new Label("Number 1:");
+        Label l2 = new Label("Number 2:");
+        Label l3 = new Label("Result:");
+
+        // TextFields
+        t1 = new TextField(10);
+        t2 = new TextField(10);
+        t3 = new TextField(10);
+        t3.setEditable(false);
+
+        // Buttons
+        add = new Button("+");
+        sub = new Button("-");
+        mul = new Button("*");
+        div = new Button("/");
+
+        // Layout
+        setLayout(new FlowLayout());
+
+        add(l1); add(t1);
+        add(l2); add(t2);
+        add(l3); add(t3);
+
+        add(add);
+        add(sub);
+        add(mul);
+        add(div);
+
+        // Event handling
+        add.addActionListener(this);
+        sub.addActionListener(this);
+        mul.addActionListener(this);
+        div.addActionListener(this);
+
+        setSize(300, 200);
+        setVisible(true);
+
+        // Close window
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                dispose();
+            }
+        });
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        int a = Integer.parseInt(t1.getText());
+        int b = Integer.parseInt(t2.getText());
+        int result = 0;
+
+        if (e.getSource() == add)
+            result = a + b;
+        else if (e.getSource() == sub)
+            result = a - b;
+        else if (e.getSource() == mul)
+            result = a * b;
+        else if (e.getSource() == div)
+            result = a / b;
+
+        t3.setText(String.valueOf(result));
+    }
+
+    public static void main(String[] args) {
+        new CalculatorAWT();
+    }
+}

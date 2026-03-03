@@ -1,0 +1,21 @@
+package mypack;
+
+// Interface
+interface MyInterface {
+    void show();
+}
+
+// Class implementing interface
+class MyClass implements MyInterface {
+    public void show() {
+        System.out.println("User Defined Package and Interface Example");
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        MyClass obj = new MyClass();
+        obj.show();
+    }
+}
